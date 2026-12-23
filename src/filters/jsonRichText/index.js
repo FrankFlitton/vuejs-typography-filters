@@ -4,9 +4,12 @@ export const jsonRichText = (Vue) => {
     return typoJsonRichText(value)
   })
 
-  Vue.prototype.$jsonRichText = (value) => {
+  Vue.prototype.$typoJsonRichText = (value) => {
     return typoJsonRichText(value)
   }
+
+  // Original name, kept for backwards compatibility
+  Vue.prototype.$jsonRichText = Vue.prototype.$typoJsonRichText
 
   function typoJsonRichText (value) {
     return decodeURIComponent(

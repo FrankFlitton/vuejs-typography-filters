@@ -11,8 +11,7 @@ export const widow = (Vue) => {
   function typoWidow (value, arg1) {
     const charLimit = Number(arg1) || -1
     const cleanString = value.toString().trim()
-    let lastWord = cleanString.split(' ')
-    lastWord = cleanString[lastWord.length - 1]
+    const lastWord = cleanString.split(/\s+/).pop()
 
     if (charLimit === -1) {
       return value.replace(/\s([^\s<]+)\s*$/, '\u00A0$1')

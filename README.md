@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/vuejs-typography-filters.svg)](https://www.npmjs.com/package/vuejs-typography-filters) [![vue2](https://img.shields.io/badge/vue-2.x-brightgreen.svg)](https://vuejs.org/)
 
-This package is WIP.
+> Vue 2 only. Vue 3 removed filters, so this plugin does not work there.
 
 A collection of filters to help you control your type and own your layout.
 These practical and lightweight filters will help you deliver your interface without compromising on typographic handling.
@@ -13,7 +13,7 @@ Make those typos vanish from your app!
 
 - [typoJsonRichText](#typoJsonRichText)
 - [typoLowerCase](#typoLowerCase)
-- [typoSmartTypeSet](#typoSmartTypeSet)
+- [typoSmartTypeset](#typoSmartTypeset)
 - [typoStripTags](#typoStripTags)
 - [typoTitleCase](#typoTitleCase)
 - [typoUpperCase](#typoUpperCase)
@@ -99,9 +99,9 @@ console.log(msg1) // lowercase string
 
 ------
 
-### typoSmartTypeSet
+### typoSmartTypeset
 
-> `import { typoSmartTypeSet } from 'vuejs-typography-filters';`
+> `import { typoSmartTypeset } from 'vuejs-typography-filters';`
 
 This filter converts single and double quotes to curly opening and closing quotes, 3 periods to an elipsis and multiple dashes to an en dash.
 
@@ -109,16 +109,16 @@ Inspired by tools like SmartyPants.
 
 *Syntax*
 
-`typoSmartTypeSet`
+`typoSmartTypeset`
 
 
 ```html
-<p>{{ '\'Some curly... "quotes" for this quote.\' -- Some Guy' | typoSmartTypeSet }}</p>
+<p>{{ '\'Some curly... "quotes" for this quote.\' -- Some Guy' | typoSmartTypeset }}</p>
 <!-- ‘Some curly… “quotes” for this quote.’ — Some Guy	 -->
 ```
 
 ```javascript
-const msg1 = this.$typoLowerCase('\'Some curly... "quotes" for this quote.\' -- Some Guy')
+const msg1 = this.$typoSmartTypeset('\'Some curly... "quotes" for this quote.\' -- Some Guy')
 
 console.log(msg1) // ‘Some curly… “quotes” for this quote.’ — Some Guy
 ```
@@ -129,7 +129,7 @@ console.log(msg1) // ‘Some curly… “quotes” for this quote.’ — So
 
 > `import { typoStripTags } from 'vuejs-typography-filters';`
 
-This filter converts URI encoded JSON to HTML rich text.
+This filter removes HTML tags from the input. It is for display formatting only: it is not a sanitizer, so don't use it to make untrusted HTML safe.
 
 *Syntax*
 
@@ -144,7 +144,7 @@ This filter converts URI encoded JSON to HTML rich text.
 ```javascript
 const msg1 = this.$typoStripTags('<span>This text should not have <strong>bolded characters from spans</strong>.</span>')
 
-console.log(msg1) // <p>This text should not have bolded characters from spans.</p>
+console.log(msg1) // This text should not have bolded characters from spans.
 ```
 
 ------
@@ -177,7 +177,7 @@ console.log(msg1) // My Amazing Title
 
 > `import { typoUpperCase } from 'vuejs-typography-filters';`
 
-This filter converts the input to lowercase and trims the text.
+This filter converts the input to uppercase and trims the text.
 
 *Syntax*
 
