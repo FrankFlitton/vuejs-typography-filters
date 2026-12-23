@@ -9,7 +9,7 @@ import { widow } from './filters'
 // Individual filter export
 export const typoJsonRichText = {
   install (Vue, options) {
-    lowerCase(Vue, options)
+    jsonRichText(Vue, options)
   }
 }
 
@@ -69,4 +69,4 @@ if (typeof window !== 'undefined' && window.Vue) {
 
 export default VuejsTypographyFilters
 // export default VuejsTypographyFilters
-export const version = '__VERSION__'
+export const version = __VERSION__
